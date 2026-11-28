@@ -368,11 +368,12 @@ jobs:
   #   * the offline vendored build works. The prune could drop a file some crate
   #     reads, and `vendor-r-package.sh` only test-builds for the host it runs on.
   #   * installed size. fastsas stays under the 5 MB that `R CMD check` NOTEs.
-  #     fastsasconvert carries arrow and parquet and is about 6.1 MB on Linux since
-  #     arrow 60. Per-crate size settings do not reach arrow's generic code under
-  #     fat LTO, so only size-optimising the Parquet writer itself would bring it
-  #     under 5 MB. Its NOTE is answered in cran-comments.md, and a ceiling of 7 MB
-  #     still catches losing the strip flags, which are worth about 4 MB.
+  #     fastsasconvert carries arrow and parquet. The CRAN policy asks that symbols
+  #     be kept, so it links without strip flags and installs at about 9.5 MB on
+  #     Linux and 6.1 MB on macOS. Per-crate size settings do not reach arrow's
+  #     generic code under fat LTO, so only size-optimising the Parquet writer
+  #     itself would bring it under 5 MB. Its NOTE is answered in cran-comments.md,
+  #     and a ceiling of 11 MB catches growth beyond that.
   #
   # Not gated on `Status: OK`, since fastsasconvert's installed size is reported and
   # bounded separately below. The job fails on any ERROR, on any WARNING, and on the
@@ -456,8 +457,8 @@ jobs:
 
             if [ "$name" = fastsasconvert ]; then
               size=$(sed -n 's/^ *installed size is *\([0-9.]*\)Mb.*/\1/p' "$log")
-              if [ -n "$size" ] && awk -v s="$size" 'BEGIN { exit !(s > 7) }'; then
-                echo "::error::$name: installed size is ${size} MB, over 7 MB"; exit 1
+              if [ -n "$size" ] && awk -v s="$size" 'BEGIN { exit !(s > 11) }'; then
+                echo "::error::$name: installed size is ${size} MB, over 11 MB"; exit 1
               fi
             else
               grep -q 'checking installed package size \.\.\. OK' "$log" \
