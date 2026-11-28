@@ -14,10 +14,7 @@ use std::path::PathBuf;
 
 fn main() -> Result<()> {
     let path = std::env::args_os().nth(1).map_or_else(
-        || {
-            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-                .join("tests/fixtures/people.sas7bdat")
-        },
+        || PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/people.sas7bdat"),
         PathBuf::from,
     );
     let ds = Dataset::open(&path)?;
