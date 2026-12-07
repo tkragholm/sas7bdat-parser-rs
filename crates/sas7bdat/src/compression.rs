@@ -3,7 +3,7 @@ use crate::{
     metadata::CompressionKind,
 };
 
-const RLE_COMMAND_LENGTHS: [usize; 16] = [1, 1, 0, 0, 2, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0];
+const RLE_COMMAND_LENGTHS: [usize; 16] = [1, 1, 1, 1, 2, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0];
 
 #[derive(Debug, Clone, Copy)]
 struct RleOp {
@@ -49,18 +49,11 @@ fn decode_rle_command(control: u8, input: &[u8], cursor: &mut usize) -> Result<R
     let mut insert_byte = 0u8;
 
     match command {
-        0 => {
+        // One command with a 14-bit length: the control byte's low six bits, then a byte.
+        0..=3 => {
             let next = usize::from(input[*cursor]);
             *cursor += 1;
-            copy_len = next + 64 + length_nibble * 256;
-        }
-        1 => {
-            let next = usize::from(input[*cursor]);
-            *cursor += 1;
-            copy_len = next + 64 + length_nibble * 256 + 4096;
-        }
-        2 => {
-            copy_len = length_nibble + 96;
+            copy_len = 64 + usize::from(control & 0x3F) * 256 + next;
         }
         4 => {
             let next = usize::from(input[*cursor]);
@@ -390,6 +383,33 @@ mod tests {
         let mut output = Vec::new();
         decompress_rle(&[0xC1, b'A'], 4, &mut output).expect("rle");
         assert_eq!(output, b"AAAA");
+    }
+
+    /// Control bytes 0x00 to 0x3F are one copy command: the low six bits and the next byte
+    /// are a 14-bit length, less 64. The lengths are the first and last of each high nibble.
+    #[test]
+    fn rle_long_copies_carry_a_14_bit_length() {
+        for (control, next, len) in [
+            (0x00, 0x00, 64),
+            (0x0F, 0xFF, 4_159),
+            (0x10, 0x00, 4_160),
+            (0x1F, 0xFF, 8_255),
+            (0x20, 0x00, 8_256),
+            (0x2F, 0xFF, 12_351),
+            (0x30, 0x00, 12_352),
+            (0x3F, 0xFF, 16_447),
+        ] {
+            let literal: Vec<u8> = (0..len).map(|i| b"test"[i % 4]).collect();
+            let mut input = vec![control, next];
+            input.extend_from_slice(&literal);
+            // A fill after the copy shows that the cursor ended in the right place.
+            input.extend_from_slice(&[0xC0, b'Z']);
+            let mut output = Vec::new();
+            decompress_rle(&input, len + 3, &mut output)
+                .unwrap_or_else(|e| panic!("copy of {len} bytes: {e}"));
+            assert!(output[..len] == literal[..], "copy of {len} bytes");
+            assert_eq!(&output[len..], b"ZZZ");
+        }
     }
 
     #[test]
