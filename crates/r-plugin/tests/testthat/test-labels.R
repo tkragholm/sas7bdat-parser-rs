@@ -46,14 +46,20 @@ test_that("a catalog beside the file that cannot be read is a warning", {
   expect_identical(nrow(df), 48L)
 })
 
-test_that("format.sas is set as haven sets it", {
-  skip_if_not_installed("haven")
-  for (name in c("dtdate.sas7bdat", "test_data_win.sas7bdat", "missing_test.sas7bdat")) {
+test_that("format.sas holds the column's SAS format", {
+  # The formats are written out because haven sets this attribute up to 2.5.5 only.
+  expected <- list(
+    "dtdate.sas7bdat" = c(
+      DTDATE = "DTDATE", DTDATE5 = "DTDATE5", DTDATE6 = "DTDATE6",
+      DTDATE7 = "DTDATE7", DTDATE8 = "DTDATE8", DTDATE9 = "DTDATE9"
+    ),
+    "test_data_win.sas7bdat" = c(SEXA = "$A", SEXB = "$B"),
+    "missing_test.sas7bdat" = c(var1 = "A")
+  )
+  for (name in names(expected)) {
     f <- system.file("extdata", name, package = "fastsas")
     skip_if(f == "", "bundled fixture not installed")
-    ours <- lapply(read_sas7bdat(f), attr, "format.sas")
-    theirs <- lapply(haven::read_sas(f), attr, "format.sas")
-    expect_identical(ours, theirs, info = name)
+    expect_identical(unlist(lapply(read_sas7bdat(f), attr, "format.sas")), expected[[name]], info = name)
   }
   f <- system.file("extdata", "test_data_win.sas7bdat", package = "fastsas")
   expect_identical(attr(read_sas7bdat(f, categorical = TRUE)$ID, "format.sas"), NULL)
