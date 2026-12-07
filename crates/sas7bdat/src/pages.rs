@@ -434,14 +434,8 @@ fn calculate_rows_to_take(
     remaining_rows: u64,
 ) -> u64 {
     match kind {
-        PageKind::Mix => {
-            let mix_limit = if layout.rows_per_page == 0 {
-                possible_rows
-            } else {
-                layout.rows_per_page
-            };
-            mix_limit.min(possible_rows)
-        }
+        // Zero is a count: the metadata left no room for a row.
+        PageKind::Mix => layout.rows_per_page.min(possible_rows),
         PageKind::Data => {
             let header_limit = if page_row_count == 0 {
                 possible_rows
@@ -1197,6 +1191,22 @@ mod tests {
         assert_eq!(second.row_count, 1);
         assert_eq!(second.data_start, crate::types::ByteOffset(24));
         assert_eq!(second.row_span_count, 0);
+    }
+
+    #[test]
+    fn a_mixed_page_declared_without_rows_has_none() {
+        let mut bytes = make_page(SAS_PAGE_TYPE_MIX, 0, 0, &[b"meta"], 64);
+        bytes.extend(make_page(SAS_PAGE_TYPE_DATA, 2, 0, &[b"ABCD", b"EFGH"], 64));
+        let mut layout = simple_layout(64, 2, 4, 2);
+        layout.rows_per_page = 0;
+        let descriptors =
+            compile_page_descriptors(&mut Cursor::new(bytes), &layout).expect("descriptors");
+        let rows: Vec<u32> = descriptors
+            .pages
+            .iter()
+            .map(|page| page.row_count)
+            .collect();
+        assert_eq!(rows, [0, 2]);
     }
 
     /// Three data pages of two rows each, which carry their own row counts.

@@ -22,6 +22,7 @@ New entries are drafted from the Conventional Commits history by `just release
 
 ### Fixed
 
+- Wide tables whose metadata fills a page to the end are read correctly. The first row came from the metadata, and every row after it was shifted by one. SAS can write such files, and so can haven 2.6.0 and pyreadstat 1.3.8.
 - Rows compressed with `COMPRESS=CHAR` that hold more than 8,255 bytes of text without repeats can be read. They failed with a compression error.
 - The published crate no longer contains `people.sas7bdat` and `people_nonascii.sas7bdat`, whose licence is not stated. Its tests run from the repository.
 
