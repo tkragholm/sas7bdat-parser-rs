@@ -169,8 +169,9 @@ branch. On a local corpus of 331 public SAS files, 327 match on every cell,
 out because the two readers map ISO-8859-1 differently. The record of the run
 is in [`benchmarks/readstat/`](benchmarks/readstat/).
 
-Rows that SAS has marked as deleted are left out. haven and pyreadstat, which
-ship ReadStat 1.1.9, still return them, so on such files they report more rows.
+Rows that SAS has marked as deleted are left out. ReadStat 1.1.9, its latest
+release, returns them, and so do haven before 2.6.0 and pyreadstat before 1.3.6,
+so on such files they report more rows.
 ReadStat's main branch leaves them out too.
 
 ## License

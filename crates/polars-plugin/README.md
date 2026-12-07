@@ -71,8 +71,8 @@ table = pa.table(sp.SasDataset("data.sas7bdat"))
 ## Behaviour worth knowing
 
 - **Deleted rows are excluded.** SAS marks a deleted row instead of removing
-  it. This reader drops those rows. The ReadStat 1.1.9 release that pyreadstat
-  ships returns them, so on such files pyreadstat reports more rows.
+  it. This reader drops those rows. ReadStat 1.1.9 and
+  pyreadstat before 1.3.6 return them, so on such files they report more rows.
 - **Schema overrides fail loudly.** A value that does not fit an `Int64`
   override, such as 2.5, stops the scan with an error naming the column, row
   and value. Override names missing from a file are ignored, so one map can be

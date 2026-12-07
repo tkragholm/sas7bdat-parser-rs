@@ -196,8 +196,9 @@ count still includes it. Uncompressed pages carry a bitmap of deleted rows;
 compressed rows carry a marker in their pointer. The reader skips both, and
 `Metadata::deleted_row_count` says how many there are. The bitmap is read
 only when the file declares deletions, so the common case keeps the fast
-positional path (`src/pages.rs`). ReadStat 1.1.9, the version inside haven
-and pyreadstat, returns deleted rows; its main branch now skips them too.
+positional path (`src/pages.rs`). ReadStat 1.1.9
+returns deleted rows; its main branch skips them, as do haven from 2.6.0 and
+pyreadstat from 1.3.6, which are built from it.
 
 ## Correctness and safety
 

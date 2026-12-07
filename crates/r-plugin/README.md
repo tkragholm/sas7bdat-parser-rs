@@ -58,7 +58,10 @@ A tibble with these column types:
 ## Where results differ from haven
 
 - **Deleted rows.** SAS marks a deleted row instead of removing it. fastsas
-  drops those rows. The ReadStat 1.1.9 release that haven uses returns them.
+  drops those rows, and so does haven from 2.6.0. Earlier haven versions return
+  them.
+- **Formats.** A column's SAS format is its `format.sas` attribute, as in haven
+  up to 2.5.5. From 2.6.0, haven keeps it in `haven::meta()` instead.
 - **Western encodings.** Files declaring ISO-8859-1 are decoded as
   Windows-1252. The two differ only on bytes 0x80 to 0x9F, which SAS files
   written on Windows use for curly quotes, dashes and the euro sign.
