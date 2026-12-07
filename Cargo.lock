@@ -1311,7 +1311,7 @@ dependencies = [
 
 [[package]]
 name = "sas7bdat"
-version = "0.10.4"
+version = "0.10.5"
 dependencies = [
  "ahash",
  "arrow-array",
@@ -1335,7 +1335,7 @@ dependencies = [
 
 [[package]]
 name = "sas7bdat-cli"
-version = "0.9.8"
+version = "0.9.9"
 dependencies = [
  "anyhow",
  "arrow-schema",
@@ -1379,7 +1379,7 @@ dependencies = [
 
 [[package]]
 name = "sas7bdat-polars"
-version = "0.10.5"
+version = "0.10.6"
 dependencies = [
  "ahash",
  "arrow-array",

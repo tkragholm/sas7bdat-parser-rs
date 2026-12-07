@@ -14,6 +14,17 @@ New entries are drafted from the Conventional Commits history by `just release
 
 ## [Unreleased]
 
+## [0.10.5] - 2026-12-07
+
+### Changed
+
+- Columns with the formats `B8601DX`, `B8601LX`, `E8601DX` and `E8601LX` are read as datetimes. They were read as plain numbers.
+
+### Fixed
+
+- Rows compressed with `COMPRESS=CHAR` that hold more than 8,255 bytes of text without repeats can be read. They failed with a compression error.
+- The published crate no longer contains `people.sas7bdat` and `people_nonascii.sas7bdat`, whose licence is not stated. Its tests run from the repository.
+
 ## [0.10.4] - 2026-11-16
 
 ### Fixed

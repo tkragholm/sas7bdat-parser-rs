@@ -1,3 +1,15 @@
+# fastsasconvert 0.4.3
+
+## Changes
+
+- Columns with the formats `B8601DX`, `B8601LX`, `E8601DX` and `E8601LX` are read as datetimes. They were read as plain numbers.
+
+## Bug fixes
+
+- Rows compressed with `COMPRESS=CHAR` that hold more than 8,255 bytes of text without repeats can be read. They failed with a compression error.
+
+Built with sas7bdat 0.10.5, sas7bdat-convert 0.5.0.
+
 # fastsasconvert 0.4.2
 
 ## Changes

@@ -9,8 +9,8 @@ authors:
     affiliation: "Mary Elizabeth's Hospital, Rigshospitalet, Copenhagen University Hospital, University of Copenhagen"
 license: MIT
 repository-code: "https://github.com/tkragholm/sas7bdat-parser-rs"
-version: 0.10.4
-date-released: 2026-11-16
+version: 0.10.5
+date-released: 2026-12-07
 keywords:
   - SAS
   - sas7bdat

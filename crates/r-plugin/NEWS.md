@@ -1,3 +1,16 @@
+# fastsas 0.3.6
+
+## Changes
+
+- Columns with the formats `B8601DX`, `B8601LX`, `E8601DX` and `E8601LX` are read as datetimes. They were read as plain numbers.
+
+## Bug fixes
+
+- Rows compressed with `COMPRESS=CHAR` that hold more than 8,255 bytes of text without repeats can be read. They failed with a compression error.
+- The tests pass with haven 2.6.0, which no longer sets the `format.sas` attribute. fastsas still sets it.
+
+Built with sas7bdat 0.10.5.
+
 # fastsas 0.3.5
 
 ## Changes
