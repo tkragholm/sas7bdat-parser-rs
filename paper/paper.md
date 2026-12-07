@@ -127,10 +127,10 @@ repository decodes each file in a local corpus of 331 public SAS files with
 both readers and compares every cell. Against ReadStat's development branch
 (commit f1f6826, November 2026), 327 files match on every cell, 502 million
 cells in all. ReadStat rejects three of the others, and one is left out
-because the two readers map ISO-8859-1 differently. ReadStat 1.1.9, the
-release that haven and pyreadstat ship, also returns rows that SAS has marked
-as deleted, which this reader leaves out, as ReadStat's development branch now
-does [@readstat366]. The record of the run and its tolerances are in
+because the two readers map ISO-8859-1 differently. ReadStat 1.1.9, its
+latest release, also returns rows that SAS has marked as deleted, which this
+reader leaves out. ReadStat's development branch now does the same
+[@readstat366], as do haven from 2.6.0 and pyreadstat from 1.3.6. The record of the run and its tolerances are in
 `benchmarks/readstat/`. Continuous integration runs the decoding tests on 22
 tracked files, one for each format feature, replays past fuzzing crashes under
 AddressSanitizer, and keeps unsafe code in the core and the Polars plugin to
