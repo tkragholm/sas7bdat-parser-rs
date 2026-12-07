@@ -832,8 +832,9 @@ static DATE_FORMATS: &[&str] = &[
 
 /// Value is a **datetime**: seconds since 1960-01-01T00:00:00.
 static DATETIME_FORMATS: &[&str] = &[
-    "B8601DN", "B8601DT", "B8601DZ", "DATEAMPM", "DATETIME", "DTDATE", "DTMONYY", "DTWKDATX",
-    "DTYEAR", "DTYYQC", "E8601DN", "E8601DT", "E8601DZ", "IS8601DT", "IS8601DZ", "MDYAMPM",
+    "B8601DN", "B8601DT", "B8601DX", "B8601DZ", "B8601LX", "DATEAMPM", "DATETIME", "DTDATE",
+    "DTMONYY", "DTWKDATX", "DTYEAR", "DTYYQC", "E8601DN", "E8601DT", "E8601DX", "E8601DZ",
+    "E8601LX", "IS8601DT", "IS8601DZ", "MDYAMPM",
 ];
 
 /// Value is a **time**: seconds since midnight.
@@ -930,6 +931,10 @@ mod format_classification_tests {
         assert_eq!(classify_numeric_format("E8601TM"), LogicalType::Time);
         assert_eq!(classify_numeric_format("E8601DA"), LogicalType::Date);
         assert_eq!(classify_numeric_format("E8601DT"), LogicalType::DateTime);
+        // Parso's date_formats.sas7bdat stores datetimes under these four.
+        for name in ["B8601DX", "B8601LX", "E8601DX", "E8601LX"] {
+            assert_eq!(classify_numeric_format(name), LogicalType::DateTime);
+        }
     }
 
     #[test]
