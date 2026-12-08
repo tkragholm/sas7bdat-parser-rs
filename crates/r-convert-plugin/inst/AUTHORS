@@ -15,11 +15,11 @@ that it describes exactly what the tarball contains.
 
 111 crates.
 
-ahash 0.8.14
+ahash 0.8.16
   Licence: MIT OR Apache-2.0
   Authors: Tom Kaitchuck <Tom.Kaitchuck@gmail.com>
 
-android_system_properties 0.1.6
+android_system_properties 0.1.7
   Licence: MIT OR Apache-2.0
   Authors: Nicolas Silva <nical@fastmail.com>
 
@@ -83,7 +83,7 @@ bytes 1.12.2
   Licence: MIT
   Authors: Carl Lerche <me@carllerche.com>; Sean McArthur <sean@seanmonstar.com>
 
-cc 1.11.3
+cc 1.13.0
   Licence: MIT OR Apache-2.0
   Authors: (no authors field; see crate sources)
 
@@ -159,7 +159,7 @@ fearless_simd 1.3.0
   Licence: Apache-2.0 OR MIT
   Authors: Raph Levien <raph.levien@gmail.com>
 
-find-msvc-tools 0.1.15
+find-msvc-tools 0.1.17
   Licence: MIT OR Apache-2.0
   Authors: (no authors field; see crate sources)
 
@@ -179,7 +179,7 @@ futures-util 0.3.34
   Licence: MIT OR Apache-2.0
   Authors: (no authors field; see crate sources)
 
-getrandom 0.4.3
+getrandom 0.4.4
   Licence: MIT OR Apache-2.0
   Authors: The Rand Project Developers
 
@@ -235,7 +235,7 @@ lz4_flex 0.14.2
   Licence: MIT
   Authors: Pascal Seitz <pascal.seitz@gmail.com>; Arthur Silva <arthurprs@gmail.com>; ticki <Ticki@users.noreply.github.com>
 
-memchr 2.8.3
+memchr 2.8.4
   Licence: Unlicense OR MIT
   Authors: Andrew Gallant <jamslam@gmail.com>; bluss
 
@@ -275,7 +275,7 @@ paste 1.0.15
   Licence: MIT OR Apache-2.0
   Authors: David Tolnay <dtolnay@gmail.com>
 
-pin-project-lite 0.2.18
+pin-project-lite 0.2.19
   Licence: Apache-2.0 OR MIT
   Authors: (no authors field; see crate sources)
 
@@ -291,7 +291,7 @@ quote 1.0.47
   Licence: MIT OR Apache-2.0
   Authors: David Tolnay <dtolnay@gmail.com>
 
-r-efi 6.0.0
+r-efi 7.2.0
   Licence: MIT OR Apache-2.0 OR LGPL-2.1-or-later
   Authors: (no authors field; see crate sources)
 
@@ -319,7 +319,7 @@ ryu 1.0.23
   Licence: Apache-2.0 OR BSL-1.0
   Authors: David Tolnay <dtolnay@gmail.com>
 
-sas7bdat 0.10.4
+sas7bdat 0.10.5
   Licence: MIT
   Authors: (no authors field; see crate sources)
   Parts derive from ReadStat, copyright 2013-2016 Evan Miller, under the
@@ -353,7 +353,7 @@ serde_derive 1.0.229
   Licence: MIT OR Apache-2.0
   Authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
 
-serde_json 1.0.154
+serde_json 1.0.157
   Licence: MIT OR Apache-2.0
   Authors: (no authors field; see crate sources)
 
