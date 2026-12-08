@@ -1,7 +1,7 @@
 ## Test environments
 
-* macOS 26.6 (arm64), R 4.6.2, rustc 1.97.1, local
-* Ubuntu 24.04 (x86_64), R release, GitHub Actions
+* macOS 27.2 (arm64), R 4.6.2, rustc 1.97.1, local
+* Ubuntu 26.04 (x86_64), R release, GitHub Actions
 * Windows Server 2022 (x86_64), R release with Rtools, GitHub Actions
 * win-builder, R 4.6.2 and R-devel (2026-11-17 r90926)
 

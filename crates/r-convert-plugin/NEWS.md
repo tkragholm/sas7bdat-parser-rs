@@ -1,3 +1,11 @@
+# fastsasconvert 0.4.4
+
+## Bug fixes
+
+- The package installs from source on Windows with Rust 1.100 and later. Linking failed because a system library was not named.
+
+Built with sas7bdat 0.10.5, sas7bdat-convert 0.5.0.
+
 # fastsasconvert 0.4.3
 
 ## Changes
