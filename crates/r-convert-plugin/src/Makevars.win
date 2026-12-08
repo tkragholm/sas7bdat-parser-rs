@@ -29,7 +29,7 @@ STATLIB = $(LIBDIR)/libfastsasconvert.a
 
 # When rustc drives a link it passes these itself; here R drives it, so the system
 # libraries Rust's windows-gnu std depends on have to be named explicitly.
-PKG_LIBS = -L$(LIBDIR) -lfastsasconvert -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll
+PKG_LIBS = -L$(LIBDIR) -lfastsasconvert -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization
 
 CARGO_BUILD_ARGS = --lib --release --target=$(TARGET) --manifest-path=$(CURDIR)/rust/Cargo.toml --target-dir $(TARGET_DIR)
 

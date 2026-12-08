@@ -265,6 +265,10 @@ jobs:
     name: R packages (CRAN tarball, Windows)
     runs-on: windows-latest
     needs: r-cran
+    # The newest Rust, as on R-universe, which does not read rust-toolchain.toml. The
+    # system libraries in Makevars.win have to match what its standard library needs.
+    env:
+      RUSTUP_TOOLCHAIN: stable
     steps:
       - uses: actions/checkout@v7
 
@@ -284,7 +288,7 @@ jobs:
           extra-packages: any::testthat
 
       - name: Show toolchain
-        run: rustup show && cargo --version
+        run: rustup update stable --no-self-update && cargo --version
 
       - uses: actions/download-artifact@v8
         with:
