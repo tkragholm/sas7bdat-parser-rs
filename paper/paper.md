@@ -23,11 +23,10 @@ bibliography: paper.bib
 
 # Summary
 
-SAS7BDAT is the binary dataset format of SAS software. Government, clinical,
-and survey data are stored in it: national statistical agencies distribute
-register extracts as `.sas7bdat` files, and public-use survey data is
-routinely published in it. The format is proprietary and undocumented, and
-open implementations rest on public reverse engineering [@shotwell2013].
+SAS7BDAT is the binary dataset format of SAS software. National statistical
+agencies distribute register extracts in this format, and public-use survey
+data is routinely published in it. The format is proprietary and undocumented,
+and open implementations rest on public reverse engineering [@shotwell2013].
 
 `sas7bdat` is a SAS7BDAT reader written in Rust. It decodes pages in parallel,
 handles strings with vector instructions, and produces Apache Arrow [@arrow]
@@ -41,16 +40,15 @@ value-label catalogs. It reads SAS7BDAT only.
 
 # Statement of need
 
-Researchers working with administrative registers, pharmacoepidemiological
-databases, and public-use surveys often receive data only as SAS7BDAT files,
-and increasingly analyse them outside SAS. In Denmark, both national providers
-of register data for research require SAS data files: Statistics Denmark in
-its research project databases [@dstprojektdb], and the Danish Health Data
-Authority on its research platform [@sdsprojektdb]. Statistics Sweden also
-delivers research extracts in SAS [@scbleverans], and Statistics Finland has
-made SAS a paid option on its remote-access system [@statfisas]. Dropping the
-SAS software does not convert the files already delivered, so they still need
-a reader.
+Administrative registers, pharmacoepidemiological databases, and public-use
+surveys often reach researchers only as SAS7BDAT files, and are increasingly
+analysed outside SAS. In Denmark, both national providers of register data for
+research require SAS data files: Statistics Denmark in its research project
+databases [@dstprojektdb], and the Danish Health Data Authority on its
+research platform [@sdsprojektdb]. Statistics Sweden also delivers research
+extracts in SAS [@scbleverans], and Statistics Finland has made SAS a paid
+option on its remote-access system [@statfisas]. Even without SAS, the files
+already delivered need a reader.
 
 In R and Python, the most widely used routes into these files are ReadStat
 [@readstat], the single-threaded C library behind R's haven [@haven] and
@@ -66,12 +64,10 @@ and R-universe builds the R packages as binaries.
 
 # State of the field
 
-ReadStat [@readstat] is the reference C implementation and the backend of
-haven and pyreadstat. pandas ships an independent reader written in Python and
-Cython. Parso [@parso] is a Java reader used by Spark connectors,
-cppsas7bdat [@cppsas7bdat] a C++17 reader, and polars-readstat
-[@polarsreadstat] a Polars IO plugin for SAS, Stata, and SPSS files built on
-its own multi-threaded Rust reader.
+Besides ReadStat and the pandas reader, Parso [@parso] is a Java reader used
+by Spark connectors, cppsas7bdat [@cppsas7bdat] a C++17 reader, and
+polars-readstat [@polarsreadstat] a Polars IO plugin for SAS, Stata, and SPSS
+files built on its own multi-threaded Rust reader.
 
 ReadStat decodes a file in one pass on one thread and hands each value to a
 callback. pyreadstat's `read_file_multiprocessing` works around this by
@@ -82,13 +78,8 @@ reader would help pandas users only. `sas7bdat` began as a translation of
 ReadStat into Rust and is built around Arrow's columnar format.
 
 It differs from the readers above in three ways. It decodes pages in parallel,
-as only polars-readstat also does, with vectorized string handling throughout.
-It writes Arrow buffers directly, so columnar consumers avoid a row-to-column
-transpose. And it has bindings for both ecosystems where SAS data is most
-used: a Polars plugin with projection and slice pushdown, and an R package
-with haven-compatible types, including `factor` columns. A second
-implementation also lets each reader be checked against the other, as
-described below.
+as only polars-readstat also does, it writes Arrow buffers directly, and it
+has bindings for both Python and R.
 
 # Software design
 
@@ -111,26 +102,24 @@ decoding ahead of delivery may hold is bounded.
 transcoded with kernels built on the `fearless_simd` crate, which compiles
 each kernel for several instruction sets and picks AVX2 or AVX-512 at run
 time, on stable Rust. ASCII cells are borrowed from the memory-mapped file;
-others are transcoded from the declared encoding. The R package turns
-low-cardinality text columns into `factor`s through a dictionary encoder, and
-the Polars plugin writes Arrow dictionary columns, which Polars reads as
-`Categorical`.
+others are transcoded from the declared encoding. A dictionary encoder turns
+low-cardinality text columns into `factor`s in R and `Categorical` columns in
+Polars.
 
 Dates, datetimes, and times are converted from SAS's 1960 epoch to Arrow's
 temporal types, or left as the stored numbers. Bytes that are invalid in the
 declared encoding are replaced and a common double encoding is repaired,
-unless a strict mode is set, which every interface offers. Local files are
-memory-mapped, except network drives on Windows, which are read sequentially.
+unless a strict mode is set, which every interface offers.
 
 The reader is checked against ReadStat as an external oracle. A harness in the
 repository decodes each file in a local corpus of 331 public SAS files with
 both readers and compares every cell. Against ReadStat's development branch
 (commit f1f6826, November 2026), 327 files match on every cell, 502 million
 cells in all. ReadStat rejects three of the others, and one is left out
-because the two readers map ISO-8859-1 differently. ReadStat 1.1.9, its
-latest release, also returns rows that SAS has marked as deleted, which this
-reader leaves out. ReadStat's development branch now does the same
-[@readstat366], as do haven from 2.6.0 and pyreadstat from 1.3.6. The record of the run and its tolerances are in
+because the two readers map ISO-8859-1 differently. ReadStat 1.1.9, its latest
+release, returns rows that SAS has marked as deleted. This reader leaves them
+out, as do ReadStat's development branch [@readstat366], haven from 2.6.0, and
+pyreadstat from 1.3.6. The record of the run and its tolerances are in
 `benchmarks/readstat/`. Continuous integration runs the decoding tests on 22
 tracked files, one for each format feature, replays past fuzzing crashes under
 AddressSanitizer, and keeps unsafe code in the core and the Polars plugin to
@@ -140,17 +129,16 @@ five marked places.
 
 Each measurement is one fresh process that reads one file once into the
 reader's own in-memory table, timed inside the process so that interpreter
-start-up is excluded. The page cache is warm for every run, the readers run
-interleaved, a run disturbed by other processes is repeated, and the table
-gives the median of 10 runs. Every reader runs with its defaults, and its
-result is checked against the Rust core's. The files are
-four public-use survey files: the 2013 American Housing Survey national file
-(2.15 GB, 70,044 rows by 4,041 columns), household file (613 MB, 2,167
-columns), and person file (26 MB, 82 columns), and the 2021 Medical
-Expenditure Panel Survey full-year file (338 MB, 1,488 columns). The machine
-is an AMD Ryzen 5 3600 desktop with 6 cores (12 threads) and 16 GB of memory,
-running Linux. The method, versions, records, and a 95% interval for every
-median are in the repository's `benchmarks/` directory.
+start-up is excluded. The page cache is warm, and the table gives the median
+of 10 interleaved runs. Every reader runs with its defaults, and its result is
+checked against the Rust core's. The files are four public-use survey files:
+the 2013 American Housing Survey (AHS) national file (2.15 GB, 70,044 rows by
+4,041 columns), household file (613 MB, 2,167 columns), and person file (26
+MB, 82 columns), and the 2021 Medical Expenditure Panel Survey (MEPS)
+full-year file (338 MB, 1,488 columns). The machine is an AMD Ryzen 5 3600
+desktop with 6 cores (12 threads) and 16 GB of memory, running Linux. The
+method, versions, records, and a 95% interval for every median are in the
+repository's `benchmarks/` directory.
 
 | Reader | AHS national | AHS household | MEPS | AHS person |
 |---|---:|---:|---:|---:|
@@ -176,18 +164,17 @@ for haven.
 # Research impact statement
 
 The library is used in register research by Mary Elizabeth's Hospital's Data
-Powerhouse at Rigshospitalet, Copenhagen, which studies the health, social,
-and economic consequences of severe illness in children, young people,
-pregnant women, and their families using nationwide Danish registers
+Powerhouse at Rigshospitalet, Copenhagen, which studies the consequences of
+severe illness in children, young people, and pregnant women
 [@datapowerhouse]. The author has used it on Statistics Denmark's research
-servers since its first release in January 2026. In November 2026 it
-converted all of the group's SAS register data there, 1,469 files and
-2.76 TB, to Parquet in about two hours, and the group's researchers now work
-from that Parquet instead of loading the SAS files into R with haven. Outside
-users have requested features, such as storing SAS labels and formats as
-Parquet metadata, which has since been implemented. By 13 November 2026 the
-crate had been downloaded about 7,600 times from crates.io and the Python
-package about 4,000 times from PyPI, mirrors excluded.
+servers since its first release in January 2026. In November 2026 it converted
+all of the group's SAS register data there, 1,469 files and 2.76 TB, to
+Parquet in about two hours, and the group's researchers now work from that
+Parquet instead of loading the SAS files into R with haven. Outside users have
+requested features. One of them, storing SAS labels and formats as Parquet
+metadata, has since been implemented. By 13 November 2026 the crate had been
+downloaded about 7,600 times from crates.io and the Python package about 4,000
+times from PyPI, mirrors excluded.
 
 # AI usage disclosure
 
