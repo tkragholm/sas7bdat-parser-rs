@@ -5,7 +5,7 @@ All notable changes to the `sas7bdat-polars` Python package. The format follows
 
 ## [Unreleased]
 
-## [0.10.6] - 2026-12-07
+## [0.10.6] - 2026-12-08
 
 ### Changed
 

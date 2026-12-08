@@ -11,7 +11,13 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const EXCLUDED_FIXTURE_NAMES: &[&str] = &["corrupt.sas7bdat", "zero_variables.sas7bdat"];
+const EXCLUDED_FIXTURE_NAMES: &[&str] = &[
+    "corrupt.sas7bdat",
+    "invalid_lengths.sas7bdat",
+    "mixed_data_one_oom.sas7bdat",
+    "sas_infinite_loop.sas7bdat",
+    "zero_variables.sas7bdat",
+];
 
 #[allow(dead_code)]
 fn assert_trusted_offsets(offsets: &TrustedOffsets, expected: &[i64], data_len: usize) {

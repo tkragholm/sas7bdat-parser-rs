@@ -14,7 +14,7 @@ New entries are drafted from the Conventional Commits history by `just release
 
 ## [Unreleased]
 
-## [0.10.5] - 2026-12-07
+## [0.10.5] - 2026-12-08
 
 ### Changed
 

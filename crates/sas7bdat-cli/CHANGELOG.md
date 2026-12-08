@@ -5,7 +5,7 @@ All notable changes to the `sas7bdat-cli` Python package. The format follows
 
 ## [Unreleased]
 
-## [0.9.9] - 2026-12-07
+## [0.9.9] - 2026-12-08
 
 ### Changed
 
